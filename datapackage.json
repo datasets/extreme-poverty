@@ -1,7 +1,7 @@
 {
   "name": "extreme-poverty",
-  "title": "Extreme Poverty: People Living on Less Than $3 a Day (World Bank PIP)",
-  "description": "Global, regional and country poverty estimates from the World Bank Poverty and Inequality Platform (PIP), September 2026 release, in 2021 purchasing power parity (PPP) dollars. Share and number of people living below the international (extreme) poverty line of $3.00 a day, and below the higher $4.20 and $8.30 lines, for the world and its regions every year from 1981 to 2026 (2025 and 2026 are nowcasts), plus country estimates for every household survey year. A frozen snapshot taken on 2026-11-22.",
+  "title": "Extreme Poverty: People Below $3 a Day (World Bank PIP)",
+  "description": "World Bank poverty counts and shares at $3, $4.20 and $8.30 a day in 2021 PPP dollars. Regional and world series cover 1981–2026; 2025–2026 are nowcasts. Country estimates use survey years. Frozen September 2026 PIP release.",
   "status": "structured",
   "homepage": "https://pip.worldbank.org",
   "version": "20260922_2021_01_02_PROD",

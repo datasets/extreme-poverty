@@ -1,3 +1,7 @@
+World Bank poverty counts and shares at $3, $4.20 and $8.30 a day in 2021 PPP dollars. Regional and world series cover 1981–2026; 2025–2026 are nowcasts. Country estimates use survey years. Frozen September 2026 PIP release.
+
+## Coverage and sources
+
 How many people live in extreme poverty, and where? This dataset gives the World Bank's official estimates from its Poverty and Inequality Platform (PIP), September 2026 release (data version `20260922_2021_01_02_PROD`), measured in 2021 purchasing power parity (PPP) dollars per person per day. It has the share and number of people below the international poverty line of $3.00 a day, and below the higher $4.20 and $8.30 lines, for the world and its regions every year from 1981 to 2026, and country estimates for every household survey year from 1963 to 2025 (172 economies). Shares are ratios from 0 to 1; counts are people.
 
 This is a frozen snapshot taken on 2026-11-22. It will not change when PIP publishes new releases, which revise past years too.
