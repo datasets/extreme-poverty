@@ -1,4 +1,4 @@
-World Bank poverty counts and shares at $3, $4.20 and $8.30 a day in 2021 PPP dollars. Regional and world series cover 1981–2026; 2025–2026 are nowcasts. Country estimates use survey years. Frozen September 2026 PIP release.
+About 820 million people lived on less than $3 a day in 2024, down from 2.3 billion in 1990, and seven in ten of them live in sub-Saharan Africa. World Bank estimates of extreme poverty for the world and its regions since 1981, and for 172 countries by survey year.
 
 ## Coverage and sources
 
