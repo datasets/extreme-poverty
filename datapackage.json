@@ -267,8 +267,8 @@
             "filter": "datum.poverty_line == 3 && datum.region_type == 'region'"
           },
           {
-            "calculate": "datum.pop_in_poverty / 1e6",
-            "as": "millions"
+            "calculate": "datum.pop_in_poverty / 1e9",
+            "as": "billions"
           }
         ],
         "mark": {
@@ -291,12 +291,11 @@
             }
           },
           "y": {
-            "field": "millions",
+            "field": "billions",
             "type": "quantitative",
             "stack": "zero",
             "axis": {
-              "title": "People below $3 a day (millions)",
-              "format": ","
+              "title": "People below $3 a day (billions)"
             }
           },
           "color": {
@@ -317,10 +316,10 @@
               "title": "Year"
             },
             {
-              "field": "millions",
+              "field": "billions",
               "type": "quantitative",
-              "format": ",.0f",
-              "title": "People below $3 a day (millions)"
+              "format": ".2f",
+              "title": "People below $3 a day (billions)"
             },
             {
               "field": "headcount_ratio",
@@ -336,7 +335,7 @@
           ]
         }
       },
-      "description": "People living on less than $3 a day, by region, in millions. 2025 and 2026 are World Bank nowcasts."
+      "description": "People living on less than $3 a day, by region, in billions. 2025 and 2026 are World Bank nowcasts."
     }
   ]
 }
