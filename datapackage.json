@@ -30,7 +30,7 @@
     },
     {
       "title": "PIP API v1 (pip-grp, pip and aux endpoints)",
-      "path": "https://api.worldbank.org/pip/v1"
+      "path": "https://pip.worldbank.org/api"
     },
     {
       "title": "World Bank Data Catalog: Poverty and Equity Database (Poverty and Inequality Platform)",
