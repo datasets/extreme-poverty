@@ -254,12 +254,13 @@
   "views": [
     {
       "name": "poor-by-region-chart",
-      "title": "Extreme poverty has fallen by nearly two-thirds since 1990, but risen in Africa",
+      "title": "In 1990 half the world's poorest people lived in East Asia; now seven in ten live in sub-Saharan Africa",
       "resources": [
         "aggregates"
       ],
       "specType": "vega-lite",
       "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "width": "container",
         "height": 340,
         "transform": [
@@ -267,75 +268,263 @@
             "filter": "datum.poverty_line == 3 && datum.region_type == 'region'"
           },
           {
-            "calculate": "datum.pop_in_poverty / 1e9",
-            "as": "billions"
+            "filter": {
+              "field": "region_name",
+              "oneOf": [
+                "Sub-Saharan Africa",
+                "East Asia & Pacific",
+                "South Asia"
+              ]
+            }
+          },
+          {
+            "calculate": "datum.pop_in_poverty / 1e6",
+            "as": "millions"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
           }
         ],
-        "mark": {
-          "type": "area"
-        },
-        "encoding": {
-          "x": {
-            "field": "year",
-            "type": "quantitative",
-            "scale": {
-              "domain": [
-                1981,
-                2026
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1981,
+                    2026
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "format": "d",
+                  "title": null,
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "millions",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    1400
+                  ]
+                },
+                "axis": {
+                  "title": "Millions of people",
+                  "format": ",d",
+                  "tickCount": 6
+                }
+              },
+              "color": {
+                "field": "region_name",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Sub-Saharan Africa",
+                    "East Asia & Pacific",
+                    "South Asia"
+                  ],
+                  "range": [
+                    "#f58518",
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "region_name",
+                  "type": "nominal",
+                  "title": "Region"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "millions",
+                  "type": "quantitative",
+                  "format": ",.0f",
+                  "title": "Millions below $3 a day"
+                },
+                {
+                  "field": "headcount_ratio",
+                  "type": "quantitative",
+                  "format": ".0%",
+                  "title": "Share of population"
+                }
               ]
-            },
-            "axis": {
-              "format": "d",
-              "title": null,
-              "tickCount": 9
             }
           },
-          "y": {
-            "field": "billions",
-            "type": "quantitative",
-            "stack": "zero",
-            "axis": {
-              "title": "People below $3 a day (billions)"
+          {
+            "transform": [
+              {
+                "filter": "datum.region_name == 'East Asia & Pacific' && datum.yr == 1999"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "text": "East Asia & Pacific",
+              "align": "left",
+              "dx": 12,
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1981,
+                    2026
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "format": "d",
+                  "title": null,
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "millions",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    1400
+                  ]
+                },
+                "axis": {
+                  "title": "Millions of people",
+                  "format": ",d",
+                  "tickCount": 6
+                }
+              }
             }
           },
-          "color": {
-            "field": "region_name",
-            "type": "nominal",
-            "title": "Region"
-          },
-          "tooltip": [
-            {
-              "field": "region_name",
-              "type": "nominal",
-              "title": "Region"
+          {
+            "transform": [
+              {
+                "filter": "datum.region_name == 'South Asia' && datum.yr == 1981"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "text": "South Asia",
+              "align": "left",
+              "dx": 6,
+              "dy": 17,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#6b7280"
             },
-            {
-              "field": "year",
-              "type": "quantitative",
-              "format": "d",
-              "title": "Year"
-            },
-            {
-              "field": "billions",
-              "type": "quantitative",
-              "format": ".2f",
-              "title": "People below $3 a day (billions)"
-            },
-            {
-              "field": "headcount_ratio",
-              "type": "quantitative",
-              "format": ".1%",
-              "title": "Share of population"
-            },
-            {
-              "field": "estimate_type",
-              "type": "nominal",
-              "title": "Estimate type"
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1981,
+                    2026
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "format": "d",
+                  "title": null,
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "millions",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    1400
+                  ]
+                },
+                "axis": {
+                  "title": "Millions of people",
+                  "format": ",d",
+                  "tickCount": 6
+                }
+              }
             }
-          ]
-        }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.region_name == 'Sub-Saharan Africa' && datum.yr == 2026"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "text": "Sub-Saharan Africa",
+              "align": "right",
+              "dx": 0,
+              "dy": -16,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#b45309"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1981,
+                    2026
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "format": "d",
+                  "title": null,
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "millions",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    1400
+                  ]
+                },
+                "axis": {
+                  "title": "Millions of people",
+                  "format": ",d",
+                  "tickCount": 6
+                }
+              }
+            }
+          }
+        ]
       },
-      "description": "People living on less than $3 a day, by region, in billions. 2025 and 2026 are World Bank nowcasts."
+      "description": "People living on less than $3 a day, in millions, in the three regions with the most in 1990. 2025 and 2026 are World Bank nowcasts."
     }
   ]
 }
