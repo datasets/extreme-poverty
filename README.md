@@ -1,4 +1,4 @@
-About 820 million people lived on less than $3 a day in 2024, down from 2.3 billion in 1990, and seven in ten of them live in sub-Saharan Africa. World Bank estimates of extreme poverty for the world and its regions since 1981, and for 172 countries by survey year.
+In 1981, 97% of people in China lived on less than $3 a day; by 2020 almost nobody did. Worldwide it was about 820 million people in 2024, seven in ten of them in sub-Saharan Africa. World Bank estimates of extreme poverty for the world and its regions since 1981, and for 172 countries by survey year.
 
 ## Coverage and sources
 
