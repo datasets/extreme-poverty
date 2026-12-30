@@ -12,6 +12,10 @@ In 2024, the latest year PIP reports regional estimates (2025–26 are nowcasts)
 
 Extreme poverty has become concentrated in one region. In 1990, 2,300,636,087 people lived below $3.00 a day, and 320,618,795 of them (13.9%, about 1 in 7) were in Sub-Saharan Africa. In 2024 the world total was 824,298,368, and 580,628,061 of them (70.4%, about 7 in 10) were in Sub-Saharan Africa. Outside Sub-Saharan Africa the number fell by 87.7%, from 1,980,017,292 to 243,670,307; inside it, the number rose by 81.1%, even though the share of the region's people in extreme poverty fell from 61.5% to 45.0%: its population grew faster than the share fell. Both years are measured on the same 2021 PPP basis and $3.00 line. That line change raised Sub-Saharan Africa's measured poverty more than most regions' (the World Bank revised the region's 2022 rate from 37.0% to 45.5%), so the concentration looks sharper than in older $2.15 figures.
 
+## Stories from this data
+
+- [The world was ending extreme poverty. Why has it stalled?](https://datahub.io/blog/poverty-stall): For a generation the share of people living in extreme poverty fell by about a point a year. In the seven years since 2019 it has fallen by one point in all.
+
 ## Data
 
 - `data/aggregates.csv`: `region_code`, `region_name`, `region_type`, `year`, `poverty_line`, `headcount_ratio`, `pop_in_poverty`, `population`, `poverty_gap`, `mean`, `estimate_type`. One row per region, year (1981 to 2026) and poverty line (3, 4.2, 8.3): the world, the seven World Bank regions (which add up to the world) and the two halves of Sub-Saharan Africa (AFE eastern and southern, AFW western and central; do not add these to the regions). 1,380 rows.
